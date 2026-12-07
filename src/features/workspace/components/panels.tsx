@@ -213,7 +213,9 @@ export function PreviewPanel({ image }: { image: WorkspaceImage }) {
       </div>
 
       <div className="rounded-lg border border-border bg-card p-4">
-        <h3 className="mb-3 text-sm font-medium">File information</h3>
+        <h3 className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+          File information
+        </h3>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
           <dt className="text-muted-foreground">Name</dt>
           <dd className="truncate font-mono text-xs" title={image.name}>
@@ -240,7 +242,7 @@ export function PreviewPanel({ image }: { image: WorkspaceImage }) {
 
         {caps && (
           <div className="mt-4 space-y-2">
-            <h4 className="text-xs font-medium text-muted-foreground">
+            <h4 className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
               Format capabilities
             </h4>
             <ul className="space-y-1.5 text-xs text-muted-foreground">
@@ -277,9 +279,9 @@ export function ImageQueue() {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-medium">
+        <h3 className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
           Queue{" "}
-          <span className="text-muted-foreground">({images.length})</span>
+          <span className="tabular-nums">({images.length})</span>
         </h3>
       </div>
       <ScrollArea className="max-h-56 pr-2 scrollbar-thin">

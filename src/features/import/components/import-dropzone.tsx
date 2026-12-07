@@ -10,7 +10,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ImageUp, Loader2, ShieldCheck } from "lucide-react";
+import { ImageUp, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useWorkspaceStore } from "@/store/workspace-store";
@@ -87,12 +87,19 @@ export function ImportDropzone({
 
   const busy = pendingImports > 0;
 
+  /**
+   * Viewfinder corner ticks — the forensic-instrument motif. Four sharp
+   * L-marks that brighten on hover/drag, replacing the generic dashed box.
+   */
+  const tickColor = isDragging || busy
+    ? "border-emerald-500"
+    : "border-muted-foreground/40 transition-colors duration-200 group-hover:border-foreground/70";
+
   return (
     <div
       className={cn(
-        "group relative flex flex-col items-center justify-center rounded-xl border border-dashed transition-colors",
-        "border-border bg-card/50",
-        isDragging && "border-primary bg-accent/60",
+        "group relative flex flex-col items-center justify-center border bg-card/60 transition-colors",
+        isDragging ? "border-emerald-500/60 bg-accent/60" : "border-border hover:border-foreground/30",
         className
       )}
       onDragEnter={onDragEnter}
@@ -110,6 +117,11 @@ export function ImportDropzone({
         }
       }}
     >
+      {/* Corner ticks */}
+      <span aria-hidden="true" data-hero-tick className={cn("absolute left-0 top-0 size-3 border-l-2 border-t-2", tickColor)} />
+      <span aria-hidden="true" data-hero-tick className={cn("absolute right-0 top-0 size-3 border-r-2 border-t-2", tickColor)} />
+      <span aria-hidden="true" data-hero-tick className={cn("absolute bottom-0 left-0 size-3 border-b-2 border-l-2", tickColor)} />
+      <span aria-hidden="true" data-hero-tick className={cn("absolute bottom-0 right-0 size-3 border-b-2 border-r-2", tickColor)} />
       <input
         ref={inputRef}
         type="file"
@@ -133,8 +145,8 @@ export function ImportDropzone({
       >
         <div
           className={cn(
-            "flex items-center justify-center rounded-full border border-border bg-background",
-            compact ? "size-10" : "size-14"
+            "flex items-center justify-center border border-border bg-background transition-colors group-hover:border-foreground/40",
+            compact ? "size-10" : "size-12"
           )}
         >
           {busy ? (
@@ -144,30 +156,32 @@ export function ImportDropzone({
             />
           ) : (
             <ImageUp
-              className={cn("text-muted-foreground transition-colors group-hover:text-foreground", compact ? "size-5" : "size-7")}
+              className={cn("text-muted-foreground transition-colors group-hover:text-emerald-600 dark:group-hover:text-emerald-400", compact ? "size-5" : "size-6")}
               aria-hidden="true"
             />
           )}
         </div>
 
         <div className="space-y-1">
-          <p className={cn("font-medium", compact ? "text-sm" : "text-base sm:text-lg")}>
+          <p className={cn("font-medium tracking-tight", compact ? "text-sm" : "text-base sm:text-lg")}>
             {busy
               ? "Validating files locally…"
               : "Drop images here, or click to browse"}
           </p>
           {!compact && (
-            <p className="text-sm text-muted-foreground">
-              JPEG, PNG, WebP, TIFF, HEIC/HEIF, AVIF, and GIF · up to 50 MB per
-              file · up to 20 images
+            <p className="font-mono text-xs text-muted-foreground">
+              JPEG · PNG · WebP · TIFF · HEIC/HEIF · AVIF · GIF — 50 MB max · 20 images
             </p>
           )}
         </div>
 
         {!compact && (
-          <p className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 text-xs text-muted-foreground">
-            <ShieldCheck className="size-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            Files are processed on this device only
+          <p className="mt-1 inline-flex items-center gap-2 border border-border bg-background px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+            <span
+              className="inline-block size-1.5 bg-emerald-500"
+              aria-hidden="true"
+            />
+            Processed on this device only
           </p>
         )}
       </div>

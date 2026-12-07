@@ -29,6 +29,7 @@ import { isReencodeError } from "@/lib/clean/reencode";
 import { EDIT_EVENT } from "@/features/metadata/components/edit-panel";
 import { runCleanWithFeedback } from "../lib/run-clean";
 import { HideMarkDialog } from "./hide-mark-dialog";
+import { usePanelIntro } from "@/lib/anim/reveal";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { ImportDropzone } from "@/features/import/components/import-dropzone";
@@ -261,6 +262,11 @@ export function Workspace() {
   const clearWorkspace = useWorkspaceStore((s) => s.clearWorkspace);
   const [confirmClear, setConfirmClear] = React.useState(false);
 
+  // Soft panel entrance whenever the workspace view appears or the
+  // selection changes. Reduced-motion users get none of it.
+  const wsRef = React.useRef<HTMLDivElement>(null);
+  usePanelIntro(wsRef, [selected?.id]);
+
   React.useEffect(() => {
     if (!confirmClear) return;
     const timer = setTimeout(() => setConfirmClear(false), 4000);
@@ -286,13 +292,15 @@ export function Workspace() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-6">
-      <Toolbar image={selected} />
+    <div ref={wsRef} className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-6">
+      <div data-ws-reveal>
+        <Toolbar image={selected} />
+      </div>
       <ImportIssues />
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(320px,420px)_minmax(0,1fr)]">
         {/* Left: preview + queue */}
-        <div className="flex min-w-0 flex-col gap-4">
+        <div data-ws-reveal className="flex min-w-0 flex-col gap-4">
           <div className="rounded-xl border border-border bg-card p-4">
             <PreviewPanel image={selected} />
           </div>
@@ -304,7 +312,7 @@ export function Workspace() {
         </div>
 
         {/* Right: metadata categories */}
-        <div className="min-h-[420px] min-w-0 lg:min-h-0">
+        <div data-ws-reveal className="min-h-[420px] min-w-0 lg:min-h-0">
           <ScrollArea className="h-full max-h-[75vh] pr-2 scrollbar-thin">
             <MetadataPanel image={selected} />
             <div className="mt-4 flex items-start gap-2 rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
@@ -321,7 +329,7 @@ export function Workspace() {
 
       <Separator />
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div data-ws-reveal className="flex flex-wrap items-center justify-between gap-3">
         <ActionBar />
         <Button
           variant="ghost"
