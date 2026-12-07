@@ -40,76 +40,86 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: var(--radius);
 }
 
+/*
+ * MetaLens design system — "forensic instrument".
+ *
+ * Principles:
+ * - Zero radius. Chrome is sharp; the tool reads as an instrument, not a toy.
+ * - Warm paper (light) / deep green-tinted charcoal (dark). Dark is default.
+ * - Hairline borders do the structural work; no soft shadows, no glow.
+ * - One accent (signal emerald), used surgically for state and truth.
+ * - Monospace micro-labels everywhere data is spoken.
+ */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --radius: 0rem;
+  --background: oklch(0.978 0.002 95);
+  --foreground: oklch(0.16 0.006 95);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.16 0.006 95);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.16 0.006 95);
+  --primary: oklch(0.16 0.006 95);
+  --primary-foreground: oklch(0.978 0.002 95);
+  --secondary: oklch(0.95 0.003 95);
+  --secondary-foreground: oklch(0.16 0.006 95);
+  --muted: oklch(0.95 0.003 95);
+  --muted-foreground: oklch(0.48 0.008 95);
+  --accent: oklch(0.94 0.004 95);
+  --accent-foreground: oklch(0.16 0.006 95);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: oklch(0.885 0.004 95);
+  --input: oklch(0.885 0.004 95);
+  --ring: oklch(0.55 0.02 160);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar: oklch(0.985 0.002 95);
+  --sidebar-foreground: oklch(0.16 0.006 95);
+  --sidebar-primary: oklch(0.16 0.006 95);
+  --sidebar-primary-foreground: oklch(0.978 0.002 95);
+  --sidebar-accent: oklch(0.94 0.004 95);
+  --sidebar-accent-foreground: oklch(0.16 0.006 95);
+  --sidebar-border: oklch(0.885 0.004 95);
+  --sidebar-ring: oklch(0.55 0.02 160);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.148 0.006 170);
+  --foreground: oklch(0.955 0.003 170);
+  --card: oklch(0.178 0.007 170);
+  --card-foreground: oklch(0.955 0.003 170);
+  --popover: oklch(0.178 0.007 170);
+  --popover-foreground: oklch(0.955 0.003 170);
+  --primary: oklch(0.955 0.003 170);
+  --primary-foreground: oklch(0.148 0.006 170);
+  --secondary: oklch(0.225 0.007 170);
+  --secondary-foreground: oklch(0.955 0.003 170);
+  --muted: oklch(0.225 0.007 170);
+  --muted-foreground: oklch(0.675 0.01 170);
+  --accent: oklch(0.245 0.008 170);
+  --accent-foreground: oklch(0.955 0.003 170);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: oklch(1 0 0 / 13%);
+  --input: oklch(1 0 0 / 17%);
+  --ring: oklch(0.55 0.03 160);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.178 0.007 170);
+  --sidebar-foreground: oklch(0.955 0.003 170);
+  --sidebar-primary: oklch(0.955 0.003 170);
+  --sidebar-primary-foreground: oklch(0.148 0.006 170);
+  --sidebar-accent: oklch(0.245 0.008 170);
+  --sidebar-accent-foreground: oklch(0.955 0.003 170);
+  --sidebar-border: oklch(1 0 0 / 13%);
+  --sidebar-ring: oklch(0.55 0.03 160);
 }
 
 @layer base {
@@ -121,6 +131,10 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: oklch(0.696 0.17 162.48);
+    color: oklch(0.148 0.006 170);
   }
   /*
    * Theme-toggle ripple: the toggle uses the View Transitions API to
@@ -159,5 +173,20 @@
   }
   .text-balance {
     text-wrap: balance;
+  }
+  /* Blueprint grid: hairline graph paper, masked by the caller. */
+  .bg-grid-faint {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  /* Diagonal hatch for "off-limits / read-only" surfaces. */
+  .bg-hatch-faint {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--border) 0 1px,
+      transparent 1px 7px
+    );
   }
 }
